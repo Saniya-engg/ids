@@ -1,0 +1,6 @@
+flask>=3.0
+torch>=2.2
+numpy
+scikit-learn
+joblib
+requests

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Predict · {{ meta.title }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <h1>Analyse network telemetry</h1>
+    <p>Check one flow by hand, or upload a whole file. The same model, scaler and threshold as the research notebook are used for both.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="single" role="tab">Single flow</button>
+    <button class="tab" data-tab="upload" role="tab">Upload &amp; scan a file</button>
+  </div>
+
+  <!-- ============================ SINGLE FLOW ============================ -->
+  <div id="tab-single" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <h3>Flow features <span class="chip" style="margin-left:.4rem">{{ fields|length }} swarm-selected</span></h3>
+        <div id="truthLine" class="truth hidden"></div>
+        <form id="predictForm" novalidate>
+          <div class="form-grid">
+            {% for f in fields %}
+            <div class="fg">
+              <label for="{{ f.name }}">{{ f.label }}<span class="u">{{ f.unit }}</span></label>
+              {% if f.kind == 'binary' %}
+                <select id="{{ f.name }}" name="{{ f.name }}" required><option value="">select…</option><option value="0">0 - absent</option><option value="1">1 - present</option></select>
+              {% else %}
+                <input id="{{ f.name }}" name="{{ f.name }}" type="number" step="any" min="0" required placeholder="e.g. {{ '%.4g'|format(meta.feature_ranges[f.name].median) if meta.feature_ranges else '' }}" />
+              {% endif %}
+              <small>{{ f.desc }} — {{ f.hint }}</small>
+            </div>
+            {% endfor %}
+          </div>
+          <div id="formError" class="notice err hidden"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" id="runBtn">Run analysis</button>
+            <button class="btn btn-ok" type="button" id="loadBenign" title="Fills the form with a real benign flow that the model classifies as benign">Load benign flow</button>
+            <button class="btn btn-danger" type="button" id="loadAttack" title="Fills the form with a real attack flow that the model classifies as attack">Load attack flow</button>
+            <button class="btn btn-ghost" type="button" id="clearBtn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Pick a real flow</h3>
+        <p style="margin-bottom:.8rem">Choose a dataset and a category, then load a real flow of that kind (from the held-out test data) into the form and press <b>Run analysis</b>.</p>
+        <div class="fg"><label for="srcSel">Dataset</label>
+          <select id="srcSel"><option value="">Any dataset</option><option value="ciciot2023">CICIoT2023</option><option value="cic-iiot-2025">CIC-IIoT-2025</option><option value="gotham2025">GothamDataset2025</option></select></div>
+        <div class="fg" style="margin-top:.7rem"><label for="catSel">Category</label>
+          <select id="catSel">
+            <option value="benign" selected>Benign (normal traffic)</option>
+            <option value="any_attack">Any attack (realistic mix)</option>
+            {% for k in meta.family_info %}<option value="{{ k }}">{{ k }}</option>{% endfor %}
+          </select></div>
+        <label class="check-line"><input type="checkbox" id="demoMode" checked /> <span><b>Demo mode</b> — only pick flows the model classifies correctly. Untick to draw random real flows, <i>including the ones it gets wrong</i>.</span></label>
+        <div class="btn-row"><button class="btn btn-primary" type="button" id="loadBtn">Load a real flow</button></div>
+        <p id="relLine" class="rel-line"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ UPLOAD ============================ -->
+  <div id="tab-upload" class="tab-panel hidden">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div id="drop" class="drop">
+            <div class="drop-icon">⬆</div>
+            <b>Drop a CSV here</b> or <label for="fileInput" class="link">browse</label>
+            <input type="file" id="fileInput" accept=".csv,.gz,.txt" hidden />
+            <div id="fileName" class="muted" style="margin-top:.4rem">No file selected</div>
+          </div>
+          <div class="btn-row"><button class="btn btn-primary" id="scanBtn" disabled>Scan file</button></div>
+          <div id="upError" class="notice err hidden"></div>
+        </div>
+
+        <div class="card" style="margin-top:1.2rem">
+          <h3>Accepted files (auto-detected)</h3>
+          <table class="data"><tbody>
+            <tr><td><b>Feature CSV</b></td><td>columns <span class="chip">{{ fields|map(attribute='name')|join(', ') }}</span>. Optional <span class="chip">truth</span> / <span class="chip">label</span> / <span class="chip">family</span> columns are used only to score the predictions.</td></tr>
+            <tr><td><b>CICIoT2023</b></td><td>raw flow CSV (original columns such as <span class="chip">Header_Length</span>, <span class="chip">Rate</span>, <span class="chip">AVG</span>, <span class="chip">label</span>).</td></tr>
+            <tr><td><b>CIC-IIoT-2025</b></td><td>raw CSV (original columns such as <span class="chip">network_packet-size_avg</span>, <span class="chip">label1</span>).</td></tr>
+            <tr><td><b>Gotham packets</b></td><td>raw packet CSV (<span class="chip">frame.time</span>, <span class="chip">frame.len</span>, <span class="chip">ip.proto</span>, …); packets are aggregated into 5-second flows first.</td></tr>
+          </tbody></table>
+          <p style="margin-top:.7rem">Up to 300 MB / 2 000 000 rows. Gzip-compressed CSV is accepted.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ready-to-upload sample files</h3>
+        <p style="margin-bottom:.8rem">Small files (a few KB each) with real held-out flows — at least 3 per category. Download one and drop it on the left.</p>
+        {% if manifest %}
+        <div class="btn-row" style="margin:0 0 .8rem"><a class="btn btn-ghost" href="{{ url_for('samples_zip') }}">Download all samples (ZIP)</a></div>
+        <div class="table-wrap" style="max-height:440px;overflow:auto"><table class="data">
+          <thead><tr><th>File</th><th>Format</th><th>Category</th><th>Rows</th><th>Size</th></tr></thead><tbody>
+          {% for m in manifest %}
+            <tr><td><a href="{{ url_for('sample_file', fname=m.file) }}">{{ m.file.split('/')[-1] }}</a></td><td>{{ m.kind }}</td><td>{{ m.category }}</td><td>{{ m.rows }}</td><td>{{ m.size_kb }} KB</td></tr>
+          {% endfor %}</tbody></table></div>
+        {% else %}<div class="notice">No sample files found. Run <code>python make_sample_files.py</code>.</div>{% endif %}
+      </div>
+    </div>
+
+    <div id="results" class="hidden" style="margin-top:2rem">
+      <h2 style="margin-bottom:.2rem">Scan results</h2>
+      <p id="resMeta" class="section-sub" style="margin-bottom:1rem"></p>
+      <div class="grid grid-4" id="cards"></div>
+      <div class="grid grid-2" style="margin-top:1.1rem">
+        <div class="card"><h3>Verdicts</h3><div id="verdictBars"></div></div>
+        <div class="card"><h3>Predicted attack families</h3><div id="familyBars"></div></div>
+      </div>
+      <div id="evalBox" class="card hidden" style="margin-top:1.1rem"></div>
+      <div class="card" style="margin-top:1.1rem">
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem">
+          <h3 style="margin:0">Per-flow predictions</h3>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <select id="filterVerdict" class="mini"><option value="">all verdicts</option><option value="ATTACK">attacks only</option><option value="BENIGN">benign only</option></select>
+            <select id="filterFamily" class="mini"><option value="">all families</option></select>
+            <a class="btn btn-ghost" id="dlBtn" href="#">Download all predictions (CSV)</a>
+          </div>
+        </div>
+        <div id="truncNote" class="notice hidden" style="margin:.4rem 0 .8rem"></div>
+        <div class="table-wrap" style="max-height:560px;overflow:auto"><table class="data" id="resTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.IDS_FIELDS = {{ fields|tojson }};</script>
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+<script>
+(function () {
+  const tabs = document.querySelectorAll(".tab"), panels = { single: document.getElementById("tab-single"), upload: document.getElementById("tab-upload") };
+  function show(name) {
+    if (!panels[name]) name = "single";
+    tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
+    if (history.replaceState) history.replaceState(null, "", name === "upload" ? "#upload" : location.pathname);
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab)));
+  show(location.hash === "#upload" ? "upload" : "single");
+  window.addEventListener("hashchange", () => show(location.hash === "#upload" ? "upload" : "single"));
+})();
+</script>
+{% endblock %}

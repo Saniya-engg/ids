@@ -1,0 +1,9 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+6883.9707,707.8392,2922.0,56.0,0.0,0.0,0.0,66.54794,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+3832.0933,892.81067,2922.0,66.0,0.0,0.0,0.0,819.8881,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+387515.8,347.9335,470.6,62.0,0.0,0.0,1.0,8.661948,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+556.0024,86.46321,135.0,72.9,0.0,0.0,0.0,84.14241,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+0.018448051,60.0,60.0,60.0,0.0,0.0,0.0,0.033335555,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+0.015005377,60.0,60.0,60.0,0.0,0.0,0.0,0.06449948,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+0.017362138,60.005985,256.0,60.0,0.0,0.0,0.0,0.017351171,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+3.6408908,135.0,2307.0,60.0,0.0,0.0,0.0,23.263159,ATTACK,spoofing_mitm,mitm,cic-iiot-2025

@@ -1,0 +1,887 @@
+{
+  "title": "Explainable-AI Driven Intrusion Detection System for IoT Botnets",
+  "generated": "2026-11-29 22:53:48",
+  "quick_mode": false,
+  "selected_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    10,
+    12
+  ],
+  "selected_features": [
+    "flow_duration",
+    "packet_length_avg",
+    "packet_length_max",
+    "packet_length_min",
+    "tcp_flag_syn",
+    "tcp_flag_rst",
+    "protocol_udp",
+    "rate_metrics"
+  ],
+  "all_features": [
+    "flow_duration",
+    "packet_length_avg",
+    "packet_length_max",
+    "packet_length_min",
+    "tcp_flag_syn",
+    "tcp_flag_ack",
+    "tcp_flag_rst",
+    "tcp_flag_fin",
+    "tcp_flag_psh",
+    "protocol_tcp",
+    "protocol_udp",
+    "protocol_icmp",
+    "rate_metrics"
+  ],
+  "feature_info": {
+    "flow_duration": {
+      "label": "Flow Duration / Inter-arrival",
+      "unit": "ms",
+      "kind": "number",
+      "desc": "Temporal metric of the flow (fed to the GRU temporal stream)."
+    },
+    "packet_length_avg": {
+      "label": "Average Packet Length",
+      "unit": "bytes",
+      "kind": "number",
+      "desc": "Mean packet size of the flow."
+    },
+    "packet_length_max": {
+      "label": "Maximum Packet Length",
+      "unit": "bytes",
+      "kind": "number",
+      "desc": "Largest packet in the flow."
+    },
+    "packet_length_min": {
+      "label": "Minimum Packet Length",
+      "unit": "bytes",
+      "kind": "number",
+      "desc": "Smallest packet in the flow."
+    },
+    "tcp_flag_syn": {
+      "label": "TCP SYN flag seen",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if any SYN flag appears in the flow."
+    },
+    "tcp_flag_ack": {
+      "label": "TCP ACK flag seen",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if any ACK flag appears in the flow."
+    },
+    "tcp_flag_rst": {
+      "label": "TCP RST flag seen",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if any RST flag appears in the flow."
+    },
+    "tcp_flag_fin": {
+      "label": "TCP FIN flag seen",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if any FIN flag appears in the flow."
+    },
+    "tcp_flag_psh": {
+      "label": "TCP PSH flag seen",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if any PSH flag appears in the flow."
+    },
+    "protocol_tcp": {
+      "label": "Protocol TCP",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if the flow carries TCP."
+    },
+    "protocol_udp": {
+      "label": "Protocol UDP",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if the flow carries UDP."
+    },
+    "protocol_icmp": {
+      "label": "Protocol ICMP",
+      "unit": "0/1",
+      "kind": "binary",
+      "desc": "1 if the flow carries ICMP."
+    },
+    "rate_metrics": {
+      "label": "Packet Rate",
+      "unit": "pkts/s",
+      "kind": "number",
+      "desc": "Packet rate of the flow / window."
+    }
+  },
+  "feature_ranges": {
+    "flow_duration": {
+      "p1": 0.0,
+      "median": 0.032745111733675,
+      "p99": 116168.578125,
+      "max": 99435760.0
+    },
+    "packet_length_avg": {
+      "p1": 0.0,
+      "median": 74.0,
+      "p99": 1469.9393310546875,
+      "max": 11600.474609375
+    },
+    "packet_length_max": {
+      "p1": 0.0,
+      "median": 92.0,
+      "p99": 3396.39990234375,
+      "max": 30474.0
+    },
+    "packet_length_min": {
+      "p1": 0.0,
+      "median": 60.0,
+      "p99": 592.0,
+      "max": 4702.7001953125
+    },
+    "tcp_flag_syn": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "tcp_flag_ack": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "tcp_flag_rst": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "tcp_flag_fin": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "tcp_flag_psh": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "protocol_tcp": {
+      "p1": 0.0,
+      "median": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "protocol_udp": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "protocol_icmp": {
+      "p1": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "rate_metrics": {
+      "p1": 0.0,
+      "median": 90.0,
+      "p99": 25284.47265625,
+      "max": 6291456.0
+    }
+  },
+  "threshold": 0.6499999999999999,
+  "benign_baseline_raw": {
+    "flow_duration": 67.97050000908919,
+    "packet_length_avg": 64.74170227024248,
+    "packet_length_max": 105.86346033211021,
+    "packet_length_min": 36.074455476351496,
+    "tcp_flag_syn": 0.030758129463103023,
+    "tcp_flag_ack": 0.49740523880273313,
+    "tcp_flag_rst": 0.01593172095768096,
+    "tcp_flag_fin": 0.03174804193839998,
+    "tcp_flag_psh": 0.2824710016375026,
+    "protocol_tcp": 0.4989418068996363,
+    "protocol_udp": 0.13472832015720315,
+    "protocol_icmp": 0.014870725937455642,
+    "rate_metrics": 30.012067720858436
+  },
+  "family_classes": [
+    "bruteforce",
+    "ddos",
+    "dos",
+    "malware_botnet",
+    "recon",
+    "spoofing_mitm",
+    "web_attack"
+  ],
+  "family_info": {
+    "ddos": "Distributed denial of service flood from many sources (SYN/UDP/ICMP/HTTP floods).",
+    "dos": "Single-source denial of service flood.",
+    "recon": "Reconnaissance: port / OS / host scanning and vulnerability probing.",
+    "bruteforce": "Credential guessing (Telnet / SSH / dictionary brute force).",
+    "spoofing_mitm": "ARP / DNS spoofing and man-in-the-middle activity.",
+    "web_attack": "Web-layer attacks: SQL injection, XSS, command injection, browser hijacking, uploads.",
+    "malware_botnet": "Botnet life-cycle: Mirai infection, tool transfer, C&C beaconing, backdoors."
+  },
+  "metrics_overall": {
+    "Accuracy": 0.9515221459270391,
+    "Precision": 0.9943780756333406,
+    "Recall": 0.9482320393152399,
+    "F1-Score": 0.9707569658496547,
+    "ROC-AUC": 0.9909060626849875,
+    "PR-AUC": 0.9983967837990483,
+    "MCC": 0.8376408851251447,
+    "FPR": 0.030041277427764503,
+    "FNR": 0.05176796068476007,
+    "TN": 111618,
+    "FP": 3457,
+    "FN": 33382,
+    "TP": 611457
+  },
+  "metrics_per_source": {
+    "ciciot2023": {
+      "Accuracy": 0.9190133333333333,
+      "Precision": 0.994311318761486,
+      "Recall": 0.9160126482329567,
+      "F1-Score": 0.9535573651412623,
+      "ROC-AUC": 0.9766353314775124,
+      "PR-AUC": 0.9976405964710143,
+      "MCC": 0.6762796200594451,
+      "FPR": 0.05149951279367714,
+      "FNR": 0.08398735176704335,
+      "TN": 26282,
+      "FP": 1427,
+      "FN": 22869,
+      "TP": 249422,
+      "rows": 300000
+    },
+    "cic-iiot-2025": {
+      "Accuracy": 0.944265306122449,
+      "Precision": 0.9889322916666666,
+      "Recall": 0.8488529411764706,
+      "F1-Score": 0.913554064320081,
+      "ROC-AUC": 0.9733168051470589,
+      "PR-AUC": 0.9645872220556647,
+      "MCC": 0.8783244406879246,
+      "FPR": 0.005046875,
+      "FNR": 0.1511470588235294,
+      "TN": 63677,
+      "FP": 323,
+      "FN": 5139,
+      "TP": 28861,
+      "rows": 98000
+    },
+    "gotham2025": {
+      "Accuracy": 0.9804345783804992,
+      "Precision": 0.9949026669175021,
+      "Recall": 0.9841263277290074,
+      "F1-Score": 0.9894851573068579,
+      "ROC-AUC": 0.9956642902460275,
+      "PR-AUC": 0.9997023415708044,
+      "MCC": 0.8516524092794792,
+      "FPR": 0.07305486604468031,
+      "FNR": 0.01587367227099259,
+      "TN": 21659,
+      "FP": 1707,
+      "FN": 5374,
+      "TP": 333174,
+      "rows": 361914
+    }
+  },
+  "family_detection": [
+    {
+      "family": "benign",
+      "rows": 115075,
+      "detected_correctly": 0.97
+    },
+    {
+      "family": "ddos",
+      "rows": 152943,
+      "detected_correctly": 0.9462
+    },
+    {
+      "family": "dos",
+      "rows": 343261,
+      "detected_correctly": 0.9845
+    },
+    {
+      "family": "recon",
+      "rows": 73902,
+      "detected_correctly": 0.8871
+    },
+    {
+      "family": "bruteforce",
+      "rows": 5503,
+      "detected_correctly": 0.7232
+    },
+    {
+      "family": "spoofing_mitm",
+      "rows": 13910,
+      "detected_correctly": 0.4131
+    },
+    {
+      "family": "web_attack",
+      "rows": 1278,
+      "detected_correctly": 0.6956
+    },
+    {
+      "family": "malware_botnet",
+      "rows": 54042,
+      "detected_correctly": 0.9738
+    }
+  ],
+  "family_classifier_report": {
+    "bruteforce": {
+      "precision": 0.5168785163575745,
+      "recall": 0.901508268217336,
+      "f1-score": 0.657042579961592,
+      "support": 5503.0
+    },
+    "ddos": {
+      "precision": 0.8478253167845629,
+      "recall": 0.9388203448343501,
+      "f1-score": 0.8910056127657066,
+      "support": 152943.0
+    },
+    "dos": {
+      "precision": 0.9835264740863435,
+      "recall": 0.9202647548075663,
+      "f1-score": 0.9508445419697401,
+      "support": 343261.0
+    },
+    "malware_botnet": {
+      "precision": 0.9891367242183854,
+      "recall": 0.980589171385219,
+      "f1-score": 0.9848444019067619,
+      "support": 54042.0
+    },
+    "recon": {
+      "precision": 0.9507375580166353,
+      "recall": 0.8398554842900057,
+      "f1-score": 0.8918633473434637,
+      "support": 73902.0
+    },
+    "spoofing_mitm": {
+      "precision": 0.5958209518418942,
+      "recall": 0.9081236520488857,
+      "f1-score": 0.7195465808436102,
+      "support": 13910.0
+    },
+    "web_attack": {
+      "precision": 0.1947436449806118,
+      "recall": 0.7073552425665102,
+      "f1-score": 0.3054054054054054,
+      "support": 1278.0
+    },
+    "macro avg": {
+      "precision": 0.7255241694694297,
+      "recall": 0.885216702592839,
+      "f1-score": 0.7715074957423258,
+      "support": 644839.0
+    },
+    "weighted avg": {
+      "precision": 0.9341443315354854,
+      "recall": 0.9196621172106526,
+      "f1-score": 0.9239659393781916,
+      "support": 644839.0
+    }
+  },
+  "cost": {
+    "parameters": 4257,
+    "throughput_flows_per_s": 1692090.835373996,
+    "latency_us_per_flow": 0.5909848213195801
+  },
+  "swarm": {
+    "alpha": 0.8,
+    "beta": 0.01,
+    "agents": 15,
+    "generations": 10,
+    "convergence": [
+      0.07169651997157962,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626,
+      0.07127280645268626
+    ],
+    "justification": [
+      {
+        "Feature set": "Swarm (proposed)",
+        "#features": 8,
+        "Accuracy": 0.9769,
+        "F1": 0.9864,
+        "Fit time (s)": 1.4
+      },
+      {
+        "Feature set": "Mutual-Information top-8",
+        "#features": 8,
+        "Accuracy": 0.9785,
+        "F1": 0.9873,
+        "Fit time (s)": 1.4
+      },
+      {
+        "Feature set": "All 13 features",
+        "#features": 13,
+        "Accuracy": 0.9787,
+        "F1": 0.9874,
+        "Fit time (s)": 1.6
+      },
+      {
+        "Feature set": "Random subset #1 (k=8)",
+        "#features": 8,
+        "Accuracy": 0.9663,
+        "F1": 0.9799,
+        "Fit time (s)": 1.4
+      },
+      {
+        "Feature set": "Random subset #2 (k=8)",
+        "#features": 8,
+        "Accuracy": 0.9747,
+        "F1": 0.985,
+        "Fit time (s)": 1.5
+      },
+      {
+        "Feature set": "Random subset #3 (k=8)",
+        "#features": 8,
+        "Accuracy": 0.9741,
+        "F1": 0.9847,
+        "Fit time (s)": 1.4
+      }
+    ]
+  },
+  "training": {
+    "epochs_run": 14,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.0711,
+        "val_loss": 0.05775,
+        "val_acc": 0.84325,
+        "val_f1": 0.90336,
+        "val_bal_acc": 0.71223
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.04521,
+        "val_loss": 0.04386,
+        "val_acc": 0.88819,
+        "val_f1": 0.92794,
+        "val_bal_acc": 0.82347
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0378,
+        "val_loss": 0.03889,
+        "val_acc": 0.91227,
+        "val_f1": 0.94244,
+        "val_bal_acc": 0.87591
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0348,
+        "val_loss": 0.03709,
+        "val_acc": 0.91713,
+        "val_f1": 0.9457,
+        "val_bal_acc": 0.88107
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.03333,
+        "val_loss": 0.03645,
+        "val_acc": 0.91704,
+        "val_f1": 0.94549,
+        "val_bal_acc": 0.88404
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.03238,
+        "val_loss": 0.03475,
+        "val_acc": 0.92193,
+        "val_f1": 0.94884,
+        "val_bal_acc": 0.88789
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.03179,
+        "val_loss": 0.03398,
+        "val_acc": 0.9247,
+        "val_f1": 0.95073,
+        "val_bal_acc": 0.89007
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.03132,
+        "val_loss": 0.03349,
+        "val_acc": 0.92699,
+        "val_f1": 0.9522,
+        "val_bal_acc": 0.89377
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.03091,
+        "val_loss": 0.03313,
+        "val_acc": 0.92555,
+        "val_f1": 0.95141,
+        "val_bal_acc": 0.88851
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.03063,
+        "val_loss": 0.03279,
+        "val_acc": 0.92825,
+        "val_f1": 0.95299,
+        "val_bal_acc": 0.89636
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.03038,
+        "val_loss": 0.03259,
+        "val_acc": 0.92973,
+        "val_f1": 0.95393,
+        "val_bal_acc": 0.899
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.03024,
+        "val_loss": 0.0329,
+        "val_acc": 0.92919,
+        "val_f1": 0.95367,
+        "val_bal_acc": 0.89615
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.03005,
+        "val_loss": 0.03244,
+        "val_acc": 0.93042,
+        "val_f1": 0.95437,
+        "val_bal_acc": 0.90015
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.02995,
+        "val_loss": 0.03263,
+        "val_acc": 0.92978,
+        "val_f1": 0.95402,
+        "val_bal_acc": 0.89786
+      }
+    ],
+    "batch_size": 4096,
+    "optimizer": "AdamW(lr=1e-3, wd=1e-4) + OneCycle",
+    "loss": "BinaryFocalLoss(alpha=0.75, gamma=2.0)"
+  },
+  "data": {
+    "ingest_report": {
+      "ciciot2023/train": {
+        "raw_rows": 5491971,
+        "kept": 1200000,
+        "benign": 129538
+      },
+      "ciciot2023/val": {
+        "raw_rows": 1176851,
+        "kept": 200000,
+        "benign": 27519
+      },
+      "ciciot2023/test": {
+        "raw_rows": 1176851,
+        "kept": 300000,
+        "benign": 27709
+      },
+      "cic-iiot-2025": {
+        "raw_rows": 685671,
+        "kept": 685671,
+        "benign": 400672
+      },
+      "gotham2025": {
+        "raw_flows": 14950778,
+        "kept": 1500000,
+        "benign": 147996,
+        "raw_packets": 35134281,
+        "window_s": 5.0
+      }
+    },
+    "rows_total": 3885671,
+    "rows_train": 2722391,
+    "rows_val": 403366,
+    "rows_test": 759914,
+    "split_by_source": {
+      "ciciot2023": {
+        "train": 1200000,
+        "val": 200000,
+        "test": 300000
+      },
+      "cic-iiot-2025": {
+        "train": 475671,
+        "val": 112000,
+        "test": 98000
+      },
+      "gotham2025": {
+        "train": 1046720,
+        "val": 91366,
+        "test": 361914
+      }
+    },
+    "feasibility_ceiling_all13": 0.9936,
+    "feasibility_ceiling_old4": 0.9417,
+    "sources": [
+      "ciciot2023",
+      "cic-iiot-2025",
+      "gotham2025"
+    ],
+    "split": "Gotham split by capture file (attack files held out: ['iotsim-air-quality-1.csv', 'iotsim-combined-cycle-10.csv', 'iotsim-ip-camera-museum-1.csv']), CIC-IIoT-2025 split by contiguous 2000-window blocks, CICIoT2023 official train/validation/test files."
+  },
+  "benchmark": [
+    {
+      "Model": "Random Forest",
+      "Accuracy_mean": 0.9803,
+      "Precision_mean": 0.9931,
+      "Recall_mean": 0.9837,
+      "F1-Score_mean": 0.9884,
+      "ROC-AUC_mean": 0.9964,
+      "MCC_mean": 0.9256,
+      "Accuracy_std": 0.0002,
+      "F1-Score_std": 0.0001,
+      "ROC-AUC_std": 0.0001
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Accuracy_mean": 0.979,
+      "Precision_mean": 0.9917,
+      "Recall_mean": 0.9835,
+      "F1-Score_mean": 0.9876,
+      "ROC-AUC_mean": 0.9964,
+      "MCC_mean": 0.9203,
+      "Accuracy_std": 0.0002,
+      "F1-Score_std": 0.0001,
+      "ROC-AUC_std": 0.0
+    },
+    {
+      "Model": "Extra Trees",
+      "Accuracy_mean": 0.9731,
+      "Precision_mean": 0.9921,
+      "Recall_mean": 0.9761,
+      "F1-Score_mean": 0.984,
+      "ROC-AUC_mean": 0.9938,
+      "MCC_mean": 0.9003,
+      "Accuracy_std": 0.0012,
+      "F1-Score_std": 0.0007,
+      "ROC-AUC_std": 0.0004
+    },
+    {
+      "Model": "Standard MLP (same budget)",
+      "Accuracy_mean": 0.9676,
+      "Precision_mean": 0.9777,
+      "Recall_mean": 0.9842,
+      "F1-Score_mean": 0.981,
+      "ROC-AUC_mean": 0.9932,
+      "MCC_mean": 0.8722,
+      "Accuracy_std": 0.0017,
+      "F1-Score_std": 0.001,
+      "ROC-AUC_std": 0.0006
+    },
+    {
+      "Model": "ContextualFlowNet (Proposed)",
+      "Accuracy_mean": 0.9546,
+      "Precision_mean": 0.9947,
+      "Recall_mean": 0.9516,
+      "F1-Score_mean": 0.9727,
+      "ROC-AUC_mean": 0.991,
+      "MCC_mean": 0.8468,
+      "Accuracy_std": 0.003,
+      "F1-Score_std": 0.0019,
+      "ROC-AUC_std": 0.0003
+    },
+    {
+      "Model": "LDA",
+      "Accuracy_mean": 0.8772,
+      "Precision_mean": 0.8961,
+      "Recall_mean": 0.9675,
+      "F1-Score_mean": 0.9304,
+      "ROC-AUC_mean": 0.9044,
+      "MCC_mean": 0.4384,
+      "Accuracy_std": 0.0002,
+      "F1-Score_std": 0.0001,
+      "ROC-AUC_std": 0.0001
+    },
+    {
+      "Model": "SGD Linear",
+      "Accuracy_mean": 0.8731,
+      "Precision_mean": 0.8898,
+      "Recall_mean": 0.9707,
+      "F1-Score_mean": 0.9285,
+      "ROC-AUC_mean": 0.9119,
+      "MCC_mean": 0.4059,
+      "Accuracy_std": 0.0006,
+      "F1-Score_std": 0.0003,
+      "ROC-AUC_std": 0.0004
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy_mean": 0.872,
+      "Precision_mean": 0.8888,
+      "Recall_mean": 0.9706,
+      "F1-Score_mean": 0.9279,
+      "ROC-AUC_mean": 0.9115,
+      "MCC_mean": 0.3988,
+      "Accuracy_std": 0.0001,
+      "F1-Score_std": 0.0,
+      "ROC-AUC_std": 0.0001
+    },
+    {
+      "Model": "Ridge Classifier",
+      "Accuracy_mean": 0.8709,
+      "Precision_mean": 0.8851,
+      "Recall_mean": 0.9743,
+      "F1-Score_mean": 0.9276,
+      "ROC-AUC_mean": 0.9044,
+      "MCC_mean": 0.3838,
+      "Accuracy_std": 0.0,
+      "F1-Score_std": 0.0,
+      "ROC-AUC_std": 0.0001
+    },
+    {
+      "Model": "Perceptron",
+      "Accuracy_mean": 0.8721,
+      "Precision_mean": 0.9135,
+      "Recall_mean": 0.9414,
+      "F1-Score_mean": 0.9253,
+      "ROC-AUC_mean": 0.8757,
+      "MCC_mean": 0.4869,
+      "Accuracy_std": 0.0287,
+      "F1-Score_std": 0.0204,
+      "ROC-AUC_std": 0.0261
+    },
+    {
+      "Model": "Passive Aggressive",
+      "Accuracy_mean": 0.8615,
+      "Precision_mean": 0.8943,
+      "Recall_mean": 0.9497,
+      "F1-Score_mean": 0.921,
+      "ROC-AUC_mean": 0.7683,
+      "MCC_mean": 0.3733,
+      "Accuracy_std": 0.0262,
+      "F1-Score_std": 0.014,
+      "ROC-AUC_std": 0.0909
+    },
+    {
+      "Model": "Bernoulli NB",
+      "Accuracy_mean": 0.8449,
+      "Precision_mean": 0.8699,
+      "Recall_mean": 0.9609,
+      "F1-Score_mean": 0.9131,
+      "ROC-AUC_mean": 0.8591,
+      "MCC_mean": 0.2305,
+      "Accuracy_std": 0.0,
+      "F1-Score_std": 0.0,
+      "ROC-AUC_std": 0.0
+    },
+    {
+      "Model": "QDA",
+      "Accuracy_mean": 0.8368,
+      "Precision_mean": 0.9484,
+      "Recall_mean": 0.8542,
+      "F1-Score_mean": 0.8988,
+      "ROC-AUC_mean": 0.9111,
+      "MCC_mean": 0.5014,
+      "Accuracy_std": 0.0003,
+      "F1-Score_std": 0.0002,
+      "ROC-AUC_std": 0.0001
+    },
+    {
+      "Model": "Gaussian NB",
+      "Accuracy_mean": 0.7935,
+      "Precision_mean": 0.9093,
+      "Recall_mean": 0.8405,
+      "F1-Score_mean": 0.8735,
+      "ROC-AUC_mean": 0.8441,
+      "MCC_mean": 0.3229,
+      "Accuracy_std": 0.0021,
+      "F1-Score_std": 0.0015,
+      "ROC-AUC_std": 0.0002
+    },
+    {
+      "Model": "Nearest Centroid",
+      "Accuracy_mean": 0.7483,
+      "Precision_mean": 0.9255,
+      "Recall_mean": 0.765,
+      "F1-Score_mean": 0.8376,
+      "ROC-AUC_mean": 0.8272,
+      "MCC_mean": 0.329,
+      "Accuracy_std": 0.0001,
+      "F1-Score_std": 0.0001,
+      "ROC-AUC_std": 0.0004
+    }
+  ],
+  "xai": {
+    "global_importance": [
+      {
+        "feature": "flow_duration",
+        "mean_abs_shap": 0.08274,
+        "permutation_importance": 0.11256
+      },
+      {
+        "feature": "packet_length_min",
+        "mean_abs_shap": 0.07343,
+        "permutation_importance": 0.09957
+      },
+      {
+        "feature": "tcp_flag_syn",
+        "mean_abs_shap": 0.04879,
+        "permutation_importance": 0.07577
+      },
+      {
+        "feature": "packet_length_avg",
+        "mean_abs_shap": 0.0345,
+        "permutation_importance": 0.07557
+      },
+      {
+        "feature": "packet_length_max",
+        "mean_abs_shap": 0.03139,
+        "permutation_importance": 0.05578
+      },
+      {
+        "feature": "tcp_flag_rst",
+        "mean_abs_shap": 0.0253,
+        "permutation_importance": 0.02532
+      },
+      {
+        "feature": "rate_metrics",
+        "mean_abs_shap": 0.0182,
+        "permutation_importance": 0.06506
+      },
+      {
+        "feature": "protocol_udp",
+        "mean_abs_shap": 0.0176,
+        "permutation_importance": 0.02403
+      }
+    ],
+    "mitigation_policy": {
+      "flow_duration": "INCREASE Flow Duration / Inter-arrival from a median of 0 to about 10.15 ms - drop undersized / fragmented traffic",
+      "packet_length_avg": "REDUCE Average Packet Length from a median of 547.5 to about 100.4 bytes - rate-limit / throttle",
+      "packet_length_max": "REDUCE Maximum Packet Length from a median of 554 to about 149 bytes - rate-limit / throttle",
+      "packet_length_min": "REDUCE Minimum Packet Length from a median of 368 to about 61.53 bytes - rate-limit / throttle",
+      "tcp_flag_syn": "MAINTAIN TCP SYN flag seen = 0",
+      "tcp_flag_rst": "MAINTAIN TCP RST flag seen = 0",
+      "protocol_udp": "MAINTAIN Protocol UDP = 0",
+      "rate_metrics": "REDUCE Packet Rate from a median of 1000 to about 103.1 pkts/s - rate-limit / throttle"
+    },
+    "counterfactual_flip_rate": 1.0,
+    "method": "KernelSHAP (global) + exact Shapley per request + counterfactual vector-shift"
+  },
+  "leakage_guard": {
+    "gotham_random_split_acc": 0.9993866639407286,
+    "gotham_unseen_capture_files_acc": 0.9990743657332958,
+    "primary_split": "Gotham split by capture file (attack files held out: ['iotsim-air-quality-1.csv', 'iotsim-combined-cycle-10.csv', 'iotsim-ip-camera-museum-1.csv']), CIC-IIoT-2025 split by contiguous 2000-window blocks, CICIoT2023 official train/validation/test files."
+  }
+}

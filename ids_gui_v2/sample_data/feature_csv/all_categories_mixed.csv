@@ -1,0 +1,85 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+5.462,98.0,98.0,98.0,0.0,0.0,0.0,366.16626,BENIGN,benign,Benign,gotham2025
+434547.4,124.43082,344.1,58.0,0.0,0.0,0.0,11.5957985,ATTACK,web_attack,XSS,ciciot2023
+556.0024,86.46321,135.0,72.9,0.0,0.0,0.0,84.14241,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+11037.121,74.855156,122.6,65.2,0.0,0.0,0.0,47.520008,ATTACK,recon,Recon-OSScan,ciciot2023
+0.044999875,66.0,66.0,66.0,0.0,0.0,0.0,2000.0,ATTACK,malware_botnet,C&C Communication,gotham2025
+3.7350256,64.111115,70.0,60.0,0.0,0.0,0.0,412.88235,ATTACK,malware_botnet,malware,cic-iiot-2025
+0.0,58.0,58.0,58.0,1.0,0.0,0.0,0.024853913,ATTACK,recon,Recon-OSScan,ciciot2023
+0.86593723,98.5,214.0,60.0,0.0,0.0,0.0,932.3333,ATTACK,recon,recon,cic-iiot-2025
+14920.234,97.875725,164.0,54.0,0.0,0.0,0.0,39.70266,ATTACK,bruteforce,DictionaryBruteForce,ciciot2023
+6883.9707,707.8392,2922.0,56.0,0.0,0.0,0.0,66.54794,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+0.47971284,196.28572,972.0,60.0,1.0,1.0,0.0,1025.3334,ATTACK,malware_botnet,malware,cic-iiot-2025
+2.7226717,247.0555,1901.0,66.0,1.0,0.0,0.0,3.1136482,ATTACK,web_attack,web,cic-iiot-2025
+0.015005377,60.0,60.0,60.0,0.0,0.0,0.0,0.06449948,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+677.12415,949.1827,2922.0,66.0,0.0,0.0,0.0,176.46783,ATTACK,web_attack,BrowserHijacking,ciciot2023
+148.512,75.27273,98.0,66.0,0.0,0.0,0.0,74.06809,ATTACK,bruteforce,Telnet Brute Force,gotham2025
+28538.004,125.23512,224.7,64.8,0.0,0.0,0.0,1.8012333,ATTACK,web_attack,BrowserHijacking,ciciot2023
+0.0,578.0,578.0,578.0,0.0,0.0,0.0,1000.0,ATTACK,dos,Mirai GRE Flooding,gotham2025
+1.1208907,60.0,60.0,60.0,1.0,1.0,0.0,24.053572,ATTACK,recon,recon,cic-iiot-2025
+0.08374958,1022.6761,1514.0,362.0,0.0,0.0,0.0,0.08372054,ATTACK,dos,dos,cic-iiot-2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+52691.62,62.288254,81.6,50.8,0.0,0.0,0.0,57.799404,BENIGN,benign,BenignTraffic,ciciot2023
+9.067,66.0,66.0,66.0,0.0,0.0,0.0,441.16025,ATTACK,malware_botnet,Merlin C&C Communication,gotham2025
+62813.996,98.00404,217.2,50.0,0.0,0.0,1.0,0.21635753,ATTACK,recon,Recon-HostDiscovery,ciciot2023
+11.565563,148.27373,2359.0,60.0,0.0,0.0,0.0,28.3663,ATTACK,bruteforce,bruteforce,cic-iiot-2025
+0.0,54.0,54.0,54.0,0.0,0.0,0.0,2.5616455,ATTACK,ddos,DDoS-PSHACK_Flood,ciciot2023
+15.989403,156.56451,2071.0,66.0,1.0,0.0,0.0,120.14754,ATTACK,web_attack,web,cic-iiot-2025
+877.142,72.52381,122.0,66.0,1.0,0.0,0.0,23.941391,ATTACK,bruteforce,Telnet Brute Force,gotham2025
+0.08525856,1041.5087,1514.0,60.0,0.0,1.0,0.0,0.08518613,ATTACK,ddos,ddos,cic-iiot-2025
+24736.035,125.20214,835.0,50.0,0.0,0.0,1.0,1.9041545,ATTACK,bruteforce,DictionaryBruteForce,ciciot2023
+3.3341093,142.63287,2445.0,60.0,0.0,0.0,0.0,27.561403,ATTACK,malware_botnet,malware,cic-iiot-2025
+1.6856945,341.2781,2962.0,66.0,1.0,0.0,0.0,2.6043706,ATTACK,web_attack,web,cic-iiot-2025
+0.036946446,60.000813,82.0,60.0,0.0,1.0,0.0,0.0369399,ATTACK,dos,dos,cic-iiot-2025
+0.028999988,66.0,66.0,66.0,0.0,0.0,0.0,2000.0,ATTACK,malware_botnet,Mirai C&C Communication,gotham2025
+2474.8787,1319.6104,1474.0,906.4,0.0,0.0,0.0,25.899733,ATTACK,bruteforce,DictionaryBruteForce,ciciot2023
+3.6408908,135.0,2307.0,60.0,0.0,0.0,0.0,23.263159,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+17.85276,61.094017,77.0,60.0,1.0,1.0,0.0,34.13734,ATTACK,recon,recon,cic-iiot-2025
+6242.4663,459.41812,984.46,163.69,0.0,0.0,0.0,3.8565707,ATTACK,dos,DoS-HTTP_Flood,ciciot2023
+0.0,583.2838,592.0,508.02,0.0,0.0,0.0,2.651088,ATTACK,malware_botnet,Mirai-greeth_flood,ciciot2023
+76869.84,134.37572,345.0,52.4,0.0,0.0,0.0,4.6340446,BENIGN,benign,BenignTraffic,ciciot2023
+14.545193,140.65384,1514.0,60.0,0.0,0.0,0.0,26.941748,ATTACK,bruteforce,bruteforce,cic-iiot-2025
+3832.0933,892.81067,2922.0,66.0,0.0,0.0,0.0,819.8881,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+3463.6016,86.3388,150.0,54.0,0.0,0.0,0.0,367.33957,ATTACK,bruteforce,DictionaryBruteForce,ciciot2023
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+15.526,66.0,66.0,66.0,0.0,0.0,0.0,193.22427,ATTACK,bruteforce,Telnet Brute Force,gotham2025
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,ATTACK,dos,dos,cic-iiot-2025
+6.664,90.0,90.0,90.0,0.0,0.0,1.0,300.12006,BENIGN,benign,Benign,gotham2025
+0.00772183,60.00008,70.0,60.0,1.0,1.0,0.0,0.06476609,ATTACK,ddos,ddos,cic-iiot-2025
+7363.0806,771.9147,2962.0,66.0,0.0,0.0,0.0,60.2267,BENIGN,benign,BenignTraffic,ciciot2023
+1.7191209,298.1263,554.0,60.0,1.0,1.0,0.0,10.174603,ATTACK,malware_botnet,malware,cic-iiot-2025
+387515.8,347.9335,470.6,62.0,0.0,0.0,1.0,8.661948,ATTACK,spoofing_mitm,MITM-ArpSpoofing,ciciot2023
+12.05675,61.0,70.0,54.0,0.0,0.0,0.0,1297.6666,BENIGN,benign,benign,cic-iiot-2025
+5.902,67.333336,68.0,66.0,0.0,0.0,0.0,508.30228,ATTACK,malware_botnet,Mirai C&C Communication,gotham2025
+0.018448051,60.0,60.0,60.0,0.0,0.0,0.0,0.033335555,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1.2891794,ATTACK,ddos,DDoS-SYN_Flood,ciciot2023
+4494.878,54.0,54.0,54.0,1.0,0.0,0.0,0.44495094,ATTACK,dos,DoS-SYN_Flood,ciciot2023
+117167.87,139.93088,220.0,67.0,0.0,0.0,1.0,7.5801263,ATTACK,recon,Recon-PortScan,ciciot2023
+0.0,578.0,578.0,578.0,0.0,0.0,0.0,1000.0,ATTACK,dos,Mirai GRE Flooding,gotham2025
+9.902,63.6,78.0,54.0,0.0,1.0,0.0,504.9485,ATTACK,bruteforce,Telnet Brute Force,gotham2025
+5.08064,60.0,60.0,60.0,0.0,0.0,0.0,0.0,ATTACK,bruteforce,bruteforce,cic-iiot-2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+0.017362138,60.005985,256.0,60.0,0.0,0.0,0.0,0.017351171,ATTACK,spoofing_mitm,mitm,cic-iiot-2025
+57.606094,50.65576,53.4,50.0,0.0,0.0,1.0,11084.162,ATTACK,dos,DoS-UDP_Flood,ciciot2023
+10.56075,98.5,214.0,60.0,0.0,0.0,0.0,108.666664,BENIGN,benign,benign,cic-iiot-2025
+43.60633,575.45306,578.0,557.28,0.0,0.0,0.0,28.245455,ATTACK,malware_botnet,Mirai-greip_flood,ciciot2023
+0.0,42.0,42.0,42.0,0.0,0.0,0.0,0.0,ATTACK,ddos,DDoS-ICMP_Flood,ciciot2023
+0.0,578.0,578.0,578.0,0.0,0.0,0.0,1000.0,ATTACK,dos,Mirai GRE Flooding,gotham2025
+0.0,554.0,554.0,554.0,0.0,0.0,1.0,1000.0,ATTACK,dos,Mirai UDP Flooding,gotham2025
+556.811,72.0,74.0,70.0,0.0,0.0,1.0,3.591883,BENIGN,benign,Benign,gotham2025
+0.084162205,1028.3624,1514.0,60.0,0.0,1.0,0.0,0.08413259,ATTACK,ddos,ddos,cic-iiot-2025
+50.60425,162.00316,162.88,161.16,0.0,0.0,1.0,32.12714,ATTACK,dos,DoS-UDP_Flood,ciciot2023
+6.424952,66.82927,74.0,60.0,1.0,1.0,0.0,53.469135,ATTACK,bruteforce,bruteforce,cic-iiot-2025
+0.03690026,60.0,60.0,60.0,0.0,1.0,0.0,0.036859564,ATTACK,dos,dos,cic-iiot-2025
+2.414,63.857143,77.0,54.0,0.0,0.0,0.0,154.15384,BENIGN,benign,benign,cic-iiot-2025
+12.664,60.0,60.0,60.0,0.0,0.0,0.0,0.0,ATTACK,web_attack,web,cic-iiot-2025
+38911.0,69.75,103.5,66.0,0.0,0.0,0.0,51.765244,BENIGN,benign,BenignTraffic,ciciot2023
+0.008670743,60.0,60.0,60.0,1.0,1.0,0.0,0.008682017,ATTACK,ddos,ddos,cic-iiot-2025
+151177.19,194.76958,761.0,60.0,0.0,0.0,0.0,4.606813,ATTACK,web_attack,BrowserHijacking,ciciot2023
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BENIGN,benign,benign,cic-iiot-2025
+0.0,592.0,592.0,592.0,0.0,0.0,0.0,173.53348,ATTACK,malware_botnet,Mirai-greeth_flood,ciciot2023
+0.0,70.0,70.0,70.0,0.0,0.0,1.0,1000.0,BENIGN,benign,Benign,gotham2025
+20.64641,586.7464,592.0,517.3,0.0,0.0,0.0,34.7298,ATTACK,malware_botnet,Mirai-greeth_flood,ciciot2023
+200.52934,50.0,50.0,50.0,0.0,0.0,1.0,3394.5105,ATTACK,ddos,DDoS-UDP_Flood,ciciot2023
+0.12705982,60.014633,260.0,60.0,1.0,1.0,0.0,0.3669919,ATTACK,recon,recon,cic-iiot-2025

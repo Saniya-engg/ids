@@ -1,0 +1,13 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+7363.0806,771.9147,2962.0,66.0,0.0,0.0,0.0,60.2267,BENIGN,benign,BenignTraffic,ciciot2023
+38911.0,69.75,103.5,66.0,0.0,0.0,0.0,51.765244,BENIGN,benign,BenignTraffic,ciciot2023
+52691.62,62.288254,81.6,50.8,0.0,0.0,0.0,57.799404,BENIGN,benign,BenignTraffic,ciciot2023
+76869.84,134.37572,345.0,52.4,0.0,0.0,0.0,4.6340446,BENIGN,benign,BenignTraffic,ciciot2023
+10.56075,98.5,214.0,60.0,0.0,0.0,0.0,108.666664,BENIGN,benign,benign,cic-iiot-2025
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BENIGN,benign,benign,cic-iiot-2025
+2.414,63.857143,77.0,54.0,0.0,0.0,0.0,154.15384,BENIGN,benign,benign,cic-iiot-2025
+12.05675,61.0,70.0,54.0,0.0,0.0,0.0,1297.6666,BENIGN,benign,benign,cic-iiot-2025
+6.664,90.0,90.0,90.0,0.0,0.0,1.0,300.12006,BENIGN,benign,Benign,gotham2025
+0.0,70.0,70.0,70.0,0.0,0.0,1.0,1000.0,BENIGN,benign,Benign,gotham2025
+5.462,98.0,98.0,98.0,0.0,0.0,0.0,366.16626,BENIGN,benign,Benign,gotham2025
+556.811,72.0,74.0,70.0,0.0,0.0,1.0,3.591883,BENIGN,benign,Benign,gotham2025

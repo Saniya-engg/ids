@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />{% endblock %}
+{% block content %}
+{% set m = meta.metrics_overall %}
+{% set d = meta.data %}
+{% set ir = d.ingest_report %}
+{% set sp = d.split_by_source %}
+{% set au = meta.audit %}
+{% set sel = meta.selected_features %}
+<header class="hero">
+  <div class="container">
+    <span class="badge">EXPLAINABLE AI · IoT BOTNET DEFENCE</span>
+    <h1><span class="grad">Explainable-AI Driven</span> Intrusion Detection System for IoT Botnets</h1>
+    <p class="lead">A swarm-optimised, dual-stream deep learning detector (ContextualFlowNet) trained on three IoT datasets, that tells you
+      <b>what</b> the traffic is, <b>which kind of attack</b> it resembles and <b>why</b> it was flagged.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{ url_for('predict_page') }}">Analyse a flow &rarr;</a>
+      <a class="btn btn-ghost" href="{{ url_for('predict_page') }}#upload">Upload a file</a>
+      <a class="btn btn-ghost" href="{{ url_for('chat_page') }}">Ask the research chatbot</a>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="container grid grid-4">
+    <div class="card stat"><div class="v">{{ "%.2f"|format(m.Accuracy*100) }}%</div><div class="l">Test accuracy (leak-free split)</div></div>
+    <div class="card stat"><div class="v">{{ "%.2f"|format(m['F1-Score']*100) }}%</div><div class="l">F1-score</div></div>
+    <div class="card stat"><div class="v">{{ "%.4f"|format(m['ROC-AUC']) }}</div><div class="l">ROC-AUC</div></div>
+    <div class="card stat"><div class="v">{{ sel|length }}/{{ meta.all_features|length }}</div><div class="l">Features kept by the swarm</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How we built it</h2>
+    <p class="section-sub">The whole research implementation, step by step — from three raw datasets to the model that powers this page. Numbers shown are from the actual run.</p>
+
+    <div class="timeline">
+
+      <!-- 1 COLLECT -->
+      <article class="stage reveal">
+        <div class="stage-no">1</div>
+        <div class="stage-body">
+          <h3>Collect three IoT datasets</h3>
+          <p>Traffic captured in three different IoT testbeds, with different formats and granularity — so the model has to learn botnet behaviour, not one lab's quirks.</p>
+          <div class="ds-row">
+            <div class="ds"><b>CICIoT2023</b><span>flow records</span><em>{{ "{:,}".format(ir['ciciot2023/train'].raw_rows + ir['ciciot2023/val'].raw_rows + ir['ciciot2023/test'].raw_rows) }}</em><small>34 labelled traffic types</small></div>
+            <div class="ds"><b>CIC-IIoT-2025</b><span>5-second windows</span><em>{{ "{:,}".format(ir['cic-iiot-2025'].raw_rows) }}</em><small>7 attack classes + benign</small></div>
+            <div class="ds"><b>GothamDataset2025</b><span>raw packets</span><em>{{ "{:,}".format(ir['gotham2025'].raw_packets) }}</em><small>78 capture files, Mirai / Merlin / scans</small></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 UNIFY -->
+      <article class="stage reveal">
+        <div class="stage-no">2</div>
+        <div class="stage-body">
+          <h3>Unify into 13 common flow features</h3>
+          <p>Each dataset is mapped to the same 13 features. Gotham packets are first grouped into 5-second bidirectional flows so they are comparable with the other two flow-level datasets; unlabeled packets are dropped and each source is capped so none dominates.</p>
+          <div class="funnel">
+            <div class="fn" style="--w:100%"><span>{{ "{:,}".format(ir['gotham2025'].raw_packets) }} Gotham packets</span></div>
+            <div class="fn" style="--w:62%"><span>{{ "{:,}".format(ir['gotham2025'].raw_flows) }} 5-s flows</span></div>
+            <div class="fn" style="--w:30%"><span>{{ "{:,}".format(ir['gotham2025'].kept) }} sampled</span></div>
+          </div>
+          <div class="chips" style="margin-top:.9rem">{% for f in meta.all_features %}<span class="chip">{{ f }}</span>{% endfor %}</div>
+          <p class="note-line">{{ "{:,}".format(d.rows_total) }} unified rows in total across the three sources.</p>
+        </div>
+      </article>
+
+      <!-- 3 SPLIT -->
+      <article class="stage reveal">
+        <div class="stage-no">3</div>
+        <div class="stage-body">
+          <h3>Split without leakage</h3>
+          <p>Neighbouring flows from the same capture look alike, so a random split would let the model peek at the test set. We split by <b>group</b> instead, so the test data comes from captures the model has never seen.</p>
+          <div class="splits">
+            {% for key, label, how in [('ciciot2023','CICIoT2023','official train / validation / test files'), ('cic-iiot-2025','CIC-IIoT-2025','contiguous 2000-window time blocks'), ('gotham2025','Gotham','whole capture files held out')] %}
+            {% set s = sp[key] %}{% set tot = s.train + s.val + s.test %}
+            <div class="split-line"><div class="split-name">{{ label }}<small>{{ how }}</small></div>
+              <div class="split-bar"><i class="tr" style="width:{{ (s.train/tot*100)|round(1) }}%">train {{ "{:,}".format(s.train) }}</i><i class="va" style="width:{{ (s.val/tot*100)|round(1) }}%"></i><i class="te" style="width:{{ (s.test/tot*100)|round(1) }}%">test {{ "{:,}".format(s.test) }}</i></div></div>
+            {% endfor %}
+          </div>
+          <div class="legend"><span><i class="tr"></i>train</span><span><i class="va"></i>validation</span><span><i class="te"></i>test (never seen)</span></div>
+        </div>
+      </article>
+
+      <!-- 4 SCALE -->
+      <article class="stage reveal">
+        <div class="stage-no">4</div>
+        <div class="stage-body">
+          <h3>Scale the features — fitted on training data only</h3>
+          <p>Heavy-tailed measures (durations, packet sizes, rates) get a <code>log1p</code> transform, then everything is standardised. The scaler is learned from the training split alone and shipped with the model, so this GUI applies exactly the same transform at prediction time.</p>
+          <div class="mini-flow"><span>raw value</span><b>→</b><span>log1p</span><b>→</b><span>(x − mean) / std</span><b>→</b><span>model input</span></div>
+        </div>
+      </article>
+
+      <!-- 5 SWARM -->
+      <article class="stage reveal">
+        <div class="stage-no">5</div>
+        <div class="stage-body">
+          <h3>Let a swarm choose the best features</h3>
+          <p>{{ meta.swarm.agents }} agents search the 13 features over {{ meta.swarm.generations }} generations. Half exploit the best solution found so far (Grey-Wolf encircling), half explore with Lévy-flight jumps. Fitness rewards accuracy and penalises using too many features — it kept <b>{{ sel|length }}</b>.</p>
+          <div id="swarmViz" class="swarm" data-all='{{ meta.all_features|tojson }}' data-selected='{{ sel|tojson }}'></div>
+          <div class="legend"><span><i class="on"></i>kept by the swarm</span><span><i class="off"></i>dropped</span><span class="muted">(search animation is illustrative)</span></div>
+        </div>
+      </article>
+
+      <!-- 6 DETECT -->
+      <article class="stage reveal">
+        <div class="stage-no">6</div>
+        <div class="stage-body wide">
+          <h3>Detect with ContextualFlowNet</h3>
+          <p>A dual-stream network: the first feature goes through a bidirectional GRU (the temporal view), the rest through a dense block (the spatial view); both are fused into one attack probability. Trained with a focal loss to cope with the benign / attack imbalance.</p>
+          <svg viewBox="0 0 920 330" class="arch" role="img" aria-label="ContextualFlowNet architecture">
+            <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#38bdf8"/></marker></defs>
+            <g class="bx"><rect x="10" y="125" width="150" height="80" rx="12"/><text x="85" y="158" text-anchor="middle">{{ sel|length }} scaled</text><text x="85" y="180" text-anchor="middle">flow features</text></g>
+            <path d="M160,150 C190,150 190,70 220,70" class="ln"/><path d="M160,180 C190,180 190,255 220,255" class="ln"/>
+            <g class="bx t"><rect x="220" y="30" width="210" height="80" rx="12"/><text x="325" y="58" text-anchor="middle" class="sm">TEMPORAL STREAM</text><text x="325" y="80" text-anchor="middle">{{ sel[0] }}</text><text x="325" y="98" text-anchor="middle" class="sm">→ Bi-GRU (16 hidden)</text></g>
+            <g class="bx s"><rect x="220" y="215" width="210" height="80" rx="12"/><text x="325" y="243" text-anchor="middle" class="sm">SPATIAL STREAM</text><text x="325" y="265" text-anchor="middle">other {{ sel|length - 1 }} features</text><text x="325" y="283" text-anchor="middle" class="sm">→ Linear 32 · BN · ReLU · Drop</text></g>
+            <path d="M430,70 C470,70 470,150 500,150" class="ln"/><path d="M430,255 C470,255 470,180 500,180" class="ln"/>
+            <g class="bx"><rect x="500" y="125" width="130" height="80" rx="12"/><text x="565" y="158" text-anchor="middle">Fusion</text><text x="565" y="180" text-anchor="middle" class="sm">concat 32 + 32</text></g>
+            <path d="M630,165 L665,165" class="ln"/>
+            <g class="bx"><rect x="665" y="125" width="120" height="80" rx="12"/><text x="725" y="153" text-anchor="middle" class="sm">Linear 32 · ReLU</text><text x="725" y="173" text-anchor="middle" class="sm">Linear 1 · Sigmoid</text></g>
+            <path d="M785,165 L815,165" class="ln"/>
+            <g class="bx out"><rect x="815" y="125" width="95" height="80" rx="12"/><text x="862" y="158" text-anchor="middle">score</text><text x="862" y="180" text-anchor="middle" class="sm">≥ {{ "%.2f"|format(meta.threshold) }} = attack</text></g>
+          </svg>
+          <p class="note-line">{{ "{:,}".format(meta.cost.parameters) }} parameters · {{ meta.training.epochs_run }} epochs · {{ "{:,.0f}".format(meta.cost.throughput_flows_per_s) }} flows / second.</p>
+        </div>
+      </article>
+
+      <!-- 7 CLASSIFY & EXPLAIN -->
+      <article class="stage reveal">
+        <div class="stage-no">7</div>
+        <div class="stage-body">
+          <h3>Name the attack, then explain it</h3>
+          <p>When a flow is flagged, a second-stage classifier names the attack family. Two explanations accompany every verdict: <b>exact Shapley values</b> show how much each feature pushed the score, and a <b>counterfactual</b> shows what would have to change for the flow to look benign — turned into mitigation rules.</p>
+          <div class="fam-grid">
+            {% for k, desc in meta.family_info.items() %}<div class="fam"><b>{{ k }}</b><span>{{ desc }}</span></div>{% endfor %}
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 VALIDATE -->
+      <article class="stage reveal">
+        <div class="stage-no">8</div>
+        <div class="stage-body">
+          <h3>Validate — and try to break our own result</h3>
+          <p>Beyond the benchmark against 13 classical models and a plain MLP, we checked the model for overfitting and leakage.</p>
+          <div class="checks">
+            <div class="check"><b>{{ "%+.1f"|format(au.train_test_gap_shipped_model*100) }} pt</b><span>train − test accuracy gap<br>→ no overfitting</span></div>
+            <div class="check"><b>{{ "%.1f"|format(au.label_shuffle_test_acc*100) }}%</b><span>accuracy on shuffled labels<br>= majority baseline</span></div>
+            <div class="check"><b>{{ "%.1f"|format(au.group_aware_split.acc*100) }}%</b><span>retrained on the leak-free split<br>(naive split: {{ "%.1f"|format(au.random_split.acc*100) }}%)</span></div>
+          </div>
+          <div class="notice" style="margin-top:1rem"><b>Honest limits:</b> at the default threshold about {{ "%.0f"|format(m.FPR*100) }}% of benign flows are flagged as attacks and {{ "%.0f"|format(m.FNR*100) }}% of attacks are missed, and a model trained on two datasets does not transfer to the third
+            ({% for r in au.cross_dataset %}{{ r['held-out dataset'] }} {{ "%.0f"|format(r['CFN acc']*100) }}%{{ ", " if not loop.last }}{% endfor %}).</div>
+        </div>
+      </article>
+
+      <!-- 9 DEPLOY -->
+      <article class="stage reveal">
+        <div class="stage-no">9</div>
+        <div class="stage-body">
+          <h3>Ship it — the model you use here is the model we tested</h3>
+          <p>The trained weights, the scaler and the feature list are exported as one bundle. This web app loads that bundle and runs the same code path the notebook's parity test checked, so a prediction here is deterministic and reproducible.</p>
+          <div class="mini-flow"><span>notebook</span><b>→</b><span>weights + scaler + metadata</span><b>→</b><span>this GUI</span><b>→</b><span>predict · upload · explain · chat</span></div>
+          <div class="cta" style="justify-content:flex-start;margin-top:1.4rem">
+            <a class="btn btn-primary" href="{{ url_for('predict_page') }}">Analyse a flow</a>
+            <a class="btn btn-ghost" href="{{ url_for('predict_page') }}#upload">Upload a file</a>
+            <a class="btn btn-ghost" href="{{ url_for('chat_page') }}">Ask the chatbot</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/landing.js') }}"></script>{% endblock %}

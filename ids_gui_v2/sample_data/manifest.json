@@ -1,0 +1,266 @@
+[
+ {
+  "file": "feature_csv/benign.csv",
+  "kind": "Feature CSV",
+  "category": "benign",
+  "rows": 12,
+  "description": "12 real held-out benign flows from cic-iiot-2025, ciciot2023, gotham2025 (with ground truth)",
+  "size_kb": 1.1
+ },
+ {
+  "file": "feature_csv/ddos.csv",
+  "kind": "Feature CSV",
+  "category": "ddos",
+  "rows": 8,
+  "description": "8 real held-out ddos flows from cic-iiot-2025, ciciot2023 (with ground truth)",
+  "size_kb": 0.8
+ },
+ {
+  "file": "feature_csv/dos.csv",
+  "kind": "Feature CSV",
+  "category": "dos",
+  "rows": 12,
+  "description": "12 real held-out dos flows from cic-iiot-2025, ciciot2023, gotham2025 (with ground truth)",
+  "size_kb": 1.1
+ },
+ {
+  "file": "feature_csv/recon.csv",
+  "kind": "Feature CSV",
+  "category": "recon",
+  "rows": 12,
+  "description": "12 real held-out recon flows from cic-iiot-2025, ciciot2023, gotham2025 (with ground truth)",
+  "size_kb": 1.1
+ },
+ {
+  "file": "feature_csv/bruteforce.csv",
+  "kind": "Feature CSV",
+  "category": "bruteforce",
+  "rows": 12,
+  "description": "12 real held-out bruteforce flows from cic-iiot-2025, ciciot2023, gotham2025 (with ground truth)",
+  "size_kb": 1.3
+ },
+ {
+  "file": "feature_csv/spoofing_mitm.csv",
+  "kind": "Feature CSV",
+  "category": "spoofing_mitm",
+  "rows": 8,
+  "description": "8 real held-out spoofing_mitm flows from cic-iiot-2025, ciciot2023 (with ground truth)",
+  "size_kb": 0.9
+ },
+ {
+  "file": "feature_csv/web_attack.csv",
+  "kind": "Feature CSV",
+  "category": "web_attack",
+  "rows": 8,
+  "description": "8 real held-out web_attack flows from cic-iiot-2025, ciciot2023 (with ground truth)",
+  "size_kb": 0.9
+ },
+ {
+  "file": "feature_csv/malware_botnet.csv",
+  "kind": "Feature CSV",
+  "category": "malware_botnet",
+  "rows": 12,
+  "description": "12 real held-out malware_botnet flows from cic-iiot-2025, ciciot2023, gotham2025 (with ground truth)",
+  "size_kb": 1.3
+ },
+ {
+  "file": "feature_csv/all_categories_mixed.csv",
+  "kind": "Feature CSV",
+  "category": "all categories",
+  "rows": 84,
+  "description": "every category, all three datasets, shuffled (with ground truth)",
+  "size_kb": 7.5
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_benign.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "benign",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.1
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_ddos.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "ddos",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.0
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_dos.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "dos",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 1.8
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_recon.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "recon",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.1
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_bruteforce.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "bruteforce",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.1
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_spoofing_mitm.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "spoofing_mitm",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.1
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_web_attack.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "web_attack",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 2.0
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_malware_botnet.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "malware_botnet",
+  "rows": 5,
+  "description": "5 rows of the official CICIoT2023 test file, original columns",
+  "size_kb": 1.7
+ },
+ {
+  "file": "raw/ciciot2023/ciciot2023_all_categories.csv",
+  "kind": "Raw CICIoT2023",
+  "category": "all categories",
+  "rows": 40,
+  "description": "all categories from the official CICIoT2023 test file, original columns",
+  "size_kb": 13.3
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_benign.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "benign",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.2
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_ddos.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "ddos",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.5
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_dos.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "dos",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.5
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_recon.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "recon",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.5
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_bruteforce.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "bruteforce",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.5
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_spoofing_mitm.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "spoofing_mitm",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.5
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_web_attack.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "web_attack",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.6
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_malware_botnet.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "malware_botnet",
+  "rows": 5,
+  "description": "5 rows from held-out time blocks of CIC-IIoT-2025, original columns",
+  "size_kb": 1.7
+ },
+ {
+  "file": "raw/cic_iiot_2025/cic_iiot_2025_all_categories.csv",
+  "kind": "Raw CIC-IIoT-2025",
+  "category": "all categories",
+  "rows": 40,
+  "description": "all categories from held-out time blocks, original columns",
+  "size_kb": 9.6
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_benign.csv",
+  "kind": "Raw Gotham packets",
+  "category": "benign",
+  "rows": 16,
+  "description": "16 raw packets -> 8 complete benign flow(s) (held-out capture files)",
+  "size_kb": 3.2
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_dos.csv",
+  "kind": "Raw Gotham packets",
+  "category": "dos",
+  "rows": 8,
+  "description": "8 raw packets -> 4 complete dos flow(s) (held-out capture files)",
+  "size_kb": 1.9
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_recon.csv",
+  "kind": "Raw Gotham packets",
+  "category": "recon",
+  "rows": 23,
+  "description": "23 raw packets -> 4 complete recon flow(s) (held-out capture files)",
+  "size_kb": 5.2
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_bruteforce.csv",
+  "kind": "Raw Gotham packets",
+  "category": "bruteforce",
+  "rows": 54,
+  "description": "54 raw packets -> 4 complete bruteforce flow(s) (held-out capture files)",
+  "size_kb": 12.7
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_malware_botnet.csv",
+  "kind": "Raw Gotham packets",
+  "category": "malware_botnet",
+  "rows": 12,
+  "description": "12 raw packets -> 4 complete malware_botnet flow(s) (held-out capture files)",
+  "size_kb": 3.1
+ },
+ {
+  "file": "raw/gotham_packets/gotham_packets_all_categories.csv",
+  "kind": "Raw Gotham packets",
+  "category": "all categories",
+  "rows": 113,
+  "description": "complete flows of all available categories (held-out capture files)",
+  "size_kb": 24.9
+ }
+]

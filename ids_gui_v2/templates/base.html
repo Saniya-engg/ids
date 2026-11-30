@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ meta.title }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('home') }}"><span class="dot"></span>ContextualFlowNet&nbsp;IDS</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'home' }}">Home</a>
+        <a href="{{ url_for('predict_page') }}" class="{{ 'active' if page in ('predict', 'result') }}">Predict</a>
+        <a href="{{ url_for('chat_page') }}" class="{{ 'active' if page == 'chat' }}">Research Chatbot</a>
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <div class="container">
+      {{ meta.title }}<br />
+      Datasets: CICIoT2023 · CIC-IIoT-2025 · GothamDataset2025 &nbsp;|&nbsp; Model: ContextualFlowNet &nbsp;|&nbsp; Bundle built {{ meta.generated }}
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

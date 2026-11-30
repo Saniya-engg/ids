@@ -1,0 +1,9 @@
+frame.time,frame.len,frame.protocols,eth.src,eth.dst,ip.dst,ip.src,ip.flags,ip.ttl,ip.proto,ip.checksum,ip.tos,tcp.srcport,tcp.dstport,tcp.flags,tcp.window_size_value,tcp.window_size_scalefactor,tcp.checksum,tcp.options,tcp.pdu.size,udp.srcport,udp.dstport,label
+"Jan 25, 2025 19:06:52.611298000 GMT",566,eth:ethertype:ip:tcp:data,02:42:3a:fa:55:00,0c:bc:fa:c1:00:00,192.168.18.15,192.168.17.15,0x00,64,6,0x16e8,,40914.0,8608.0,0x0010,3857.0,-1.0,0xc26d,,,,,Mirai TCP Flooding
+"Jan 25, 2025 19:06:52.681246000 GMT",54,eth:ethertype:ip:tcp,0c:bc:fa:c1:00:00,02:42:3a:fa:55:00,192.168.17.15,192.168.18.15,0x02,62,6,0x9861,,8608.0,40914.0,0x0004,0.0,-1.0,0x45e1,,,,,Mirai TCP Flooding
+"Jan 17, 2025 16:53:31.959311000 GMT",54,eth:ethertype:ip:tcp,02:42:3a:fa:55:00,0c:bc:fa:c1:00:00,192.168.18.15,192.168.17.15,0x02,64,6,0xd894,,4416.0,2333.0,0x0002,512.0,,0x509a,,,,,Merlin TCP Flooding
+"Jan 17, 2025 16:53:31.965249000 GMT",54,eth:ethertype:ip:tcp,0c:bc:fa:c1:00:00,02:42:3a:fa:55:00,192.168.17.15,192.168.18.15,0x02,62,6,0x9861,,2333.0,4416.0,0x0014,0.0,-2.0,0x5287,,,,,Merlin TCP Flooding
+"Jan 17, 2025 16:53:34.577762000 GMT",54,eth:ethertype:ip:tcp,02:42:3a:fa:55:00,0c:bc:fa:c1:00:00,192.168.18.15,192.168.17.15,0x02,64,6,0xff20,,6944.0,4861.0,0x0002,512.0,,0xbd38,,,,,Merlin TCP Flooding
+"Jan 17, 2025 16:53:34.582487000 GMT",54,eth:ethertype:ip:tcp,0c:bc:fa:c1:00:00,02:42:3a:fa:55:00,192.168.17.15,192.168.18.15,0x02,62,6,0x9861,,4861.0,6944.0,0x0014,0.0,-2.0,0xbf25,,,,,Merlin TCP Flooding
+"Jan 25, 2025 19:10:05.234381000 GMT",592,eth:ethertype:ip:gre:eth:ethertype:ip:udp:data,02:42:3a:fa:55:00,0c:bc:fa:c1:00:00,192.168.18.15,192.168.17.15,0x02,64,47,0xba2b,,,,,,,,,,35705.0,48582.0,Mirai GRE Flooding
+"Jan 25, 2025 19:10:05.890930000 GMT",592,eth:ethertype:ip:gre:eth:ethertype:ip:udp:data,02:42:3a:fa:55:00,0c:bc:fa:c1:00:00,192.168.18.15,192.168.17.15,0x02,64,47,0xd2ea,,,,,,,,,,35705.0,48582.0,Mirai GRE Flooding

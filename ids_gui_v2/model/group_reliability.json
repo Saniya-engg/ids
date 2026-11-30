@@ -1,0 +1,128 @@
+{
+ "ciciot2023|benign": {
+  "source": "ciciot2023",
+  "family": "benign",
+  "n_test": 27709,
+  "correct_pct": 94.9
+ },
+ "ciciot2023|ddos": {
+  "source": "ciciot2023",
+  "family": "ddos",
+  "n_test": 146289,
+  "correct_pct": 95.1
+ },
+ "ciciot2023|dos": {
+  "source": "ciciot2023",
+  "family": "dos",
+  "n_test": 52820,
+  "correct_pct": 95.3
+ },
+ "ciciot2023|recon": {
+  "source": "ciciot2023",
+  "family": "recon",
+  "n_test": 8812,
+  "correct_pct": 51.0
+ },
+ "ciciot2023|bruteforce": {
+  "source": "ciciot2023",
+  "family": "bruteforce",
+  "n_test": 319,
+  "correct_pct": 25.4
+ },
+ "ciciot2023|spoofing_mitm": {
+  "source": "ciciot2023",
+  "family": "spoofing_mitm",
+  "n_test": 12410,
+  "correct_pct": 37.9
+ },
+ "ciciot2023|web_attack": {
+  "source": "ciciot2023",
+  "family": "web_attack",
+  "n_test": 537,
+  "correct_pct": 45.3
+ },
+ "ciciot2023|malware_botnet": {
+  "source": "ciciot2023",
+  "family": "malware_botnet",
+  "n_test": 51104,
+  "correct_pct": 98.8
+ },
+ "cic-iiot-2025|benign": {
+  "source": "cic-iiot-2025",
+  "family": "benign",
+  "n_test": 64000,
+  "correct_pct": 99.5
+ },
+ "cic-iiot-2025|ddos": {
+  "source": "cic-iiot-2025",
+  "family": "ddos",
+  "n_test": 6654,
+  "correct_pct": 84.7
+ },
+ "cic-iiot-2025|dos": {
+  "source": "cic-iiot-2025",
+  "family": "dos",
+  "n_test": 9291,
+  "correct_pct": 96.0
+ },
+ "cic-iiot-2025|recon": {
+  "source": "cic-iiot-2025",
+  "family": "recon",
+  "n_test": 12968,
+  "correct_pct": 78.1
+ },
+ "cic-iiot-2025|bruteforce": {
+  "source": "cic-iiot-2025",
+  "family": "bruteforce",
+  "n_test": 570,
+  "correct_pct": 69.5
+ },
+ "cic-iiot-2025|spoofing_mitm": {
+  "source": "cic-iiot-2025",
+  "family": "spoofing_mitm",
+  "n_test": 1500,
+  "correct_pct": 69.7
+ },
+ "cic-iiot-2025|web_attack": {
+  "source": "cic-iiot-2025",
+  "family": "web_attack",
+  "n_test": 741,
+  "correct_pct": 87.2
+ },
+ "cic-iiot-2025|malware_botnet": {
+  "source": "cic-iiot-2025",
+  "family": "malware_botnet",
+  "n_test": 2276,
+  "correct_pct": 91.6
+ },
+ "gotham2025|benign": {
+  "source": "gotham2025",
+  "family": "benign",
+  "n_test": 23366,
+  "correct_pct": 92.7
+ },
+ "gotham2025|dos": {
+  "source": "gotham2025",
+  "family": "dos",
+  "n_test": 281150,
+  "correct_pct": 99.1
+ },
+ "gotham2025|recon": {
+  "source": "gotham2025",
+  "family": "recon",
+  "n_test": 52122,
+  "correct_pct": 97.7
+ },
+ "gotham2025|bruteforce": {
+  "source": "gotham2025",
+  "family": "bruteforce",
+  "n_test": 4614,
+  "correct_pct": 75.9
+ },
+ "gotham2025|malware_botnet": {
+  "source": "gotham2025",
+  "family": "malware_botnet",
+  "n_test": 662,
+  "correct_pct": 6.6
+ }
+}

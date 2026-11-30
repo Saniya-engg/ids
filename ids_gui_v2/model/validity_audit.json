@@ -1,0 +1,144 @@
+{
+  "train_test_gap_shipped_model": -0.014559747799804623,
+  "label_shuffle_test_acc": 0.848568390633677,
+  "majority_baseline": 0.848568390633677,
+  "exact_vector_overlap": [
+    {
+      "source": "ciciot2023",
+      "test_rows": 300000,
+      "share_exact_vector_in_train": 0.1197,
+      "acc_on_seen": 0.9651,
+      "acc_on_UNSEEN_vectors": 0.9127
+    },
+    {
+      "source": "cic-iiot-2025",
+      "test_rows": 98000,
+      "share_exact_vector_in_train": 0.3762,
+      "acc_on_seen": 0.913,
+      "acc_on_UNSEEN_vectors": 0.9631
+    },
+    {
+      "source": "gotham2025",
+      "test_rows": 361914,
+      "share_exact_vector_in_train": 0.8617,
+      "acc_on_seen": 0.9875,
+      "acc_on_UNSEEN_vectors": 0.9366
+    }
+  ],
+  "random_split": {
+    "acc": 0.95888455310451,
+    "f1": 0.9750095581900075,
+    "auc": 0.9890675726382406,
+    "per_source": {
+      "ciciot2023": 0.9548866666666668,
+      "cic-iiot-2025": 0.9138462435951036,
+      "gotham2025": 0.9848028954202759
+    }
+  },
+  "group_aware_split": {
+    "acc": 0.959776150108214,
+    "f1": 0.9763255319787444,
+    "auc": 0.9911764284660335,
+    "per_source": {
+      "ciciot2023": 0.9541155555555556,
+      "cic-iiot-2025": 0.9417312925170068,
+      "gotham2025": 0.9693545980536813
+    },
+    "hgb_acc": 0.9784159786502157
+  },
+  "cross_dataset": [
+    {
+      "held-out dataset": "ciciot2023",
+      "CFN acc": 0.6067,
+      "CFN F1": 0.7263,
+      "CFN AUC": 0.7076,
+      "HGB acc": 0.5186,
+      "attack share": 0.8913
+    },
+    {
+      "held-out dataset": "cic-iiot-2025",
+      "CFN acc": 0.467,
+      "CFN F1": 0.6011,
+      "CFN AUC": 0.6302,
+      "HGB acc": 0.4421,
+      "attack share": 0.4156
+    },
+    {
+      "held-out dataset": "gotham2025",
+      "CFN acc": 0.8984,
+      "CFN F1": 0.9463,
+      "CFN AUC": 0.8787,
+      "HGB acc": 0.8712,
+      "attack share": 0.9013
+    }
+  ],
+  "threshold_tradeoff": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.8914219240598278,
+      "benign_recall": 0.28533565066261135,
+      "attack_recall": 0.9995812908338361,
+      "precision": 0.8868478513612242
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.915715462539182,
+      "benign_recall": 0.45279165761459916,
+      "attack_recall": 0.9983267141100337,
+      "precision": 0.910899494856593
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9579241861579073,
+      "benign_recall": 0.7935085813599826,
+      "attack_recall": 0.9872650382498577,
+      "precision": 0.9640181771652768
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.9601323307637443,
+      "benign_recall": 0.862541820551814,
+      "attack_recall": 0.9775478840454749,
+      "precision": 0.9755207148483624
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.9541777095829265,
+      "benign_recall": 0.9319226591353466,
+      "attack_recall": 0.9581492434545678,
+      "precision": 0.9874793426734816
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.9515221459270391,
+      "benign_recall": 0.9699587225722355,
+      "attack_recall": 0.9482320393152399,
+      "precision": 0.9943780756333406
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.9456727998168214,
+      "benign_recall": 0.9907625461655442,
+      "attack_recall": 0.9376262912137758,
+      "precision": 0.9982449507248865
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.9120176756843538,
+      "benign_recall": 0.9982880729958723,
+      "attack_recall": 0.8966222576488084,
+      "precision": 0.9996593899449145
+    }
+  ],
+  "default_threshold": 0.6499999999999999,
+  "shipped_model_test": {
+    "rows": 759914.0,
+    "acc": 0.9515221459270391,
+    "prec": 0.9943780756333406,
+    "rec": 0.9482320393152399,
+    "f1": 0.9707569658496547,
+    "auc": 0.9909060626849875,
+    "mcc": 0.8376408851251447
+  },
+  "primary_split": "group-aware (Gotham by capture file, CIC-IIoT-2025 by time block, CICIoT2023 official files)"
+}

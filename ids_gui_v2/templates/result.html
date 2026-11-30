@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Result · {{ meta.title }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <h1>Analysis result</h1>
+    <p>Result <span class="chip">{{ rid }}</span> — <a href="{{ url_for('predict_page') }}">&larr; analyse another flow</a></p>
+  </div>
+  <div id="loading" class="card">Loading result…</div>
+  <div id="notFound" class="notice err hidden">This result was not found (the server may have been cleaned). <a href="{{ url_for('predict_page') }}">Run a new analysis</a>.</div>
+
+  <div id="content" class="hidden">
+    <div class="two-col">
+      <div>
+        <div id="verdictBox" class="verdict">
+          <div style="color:var(--muted);font-size:.8rem;letter-spacing:2px">CLASSIFICATION OUTPUT</div>
+          <h2 id="verdictText"></h2>
+          <div class="sub" id="verdictSub"></div>
+          <div class="gauge" id="gauge"><div class="thr" id="gThr"></div><div class="pin" id="gPin"></div></div>
+          <div class="gauge-labels"><span>0.0 benign</span><span id="gScore"></span><span>attack 1.0</span></div>
+        </div>
+        <div id="truthBox" class="notice hidden" style="margin-top:1rem"></div>
+
+        <div class="card" style="margin-top:1.2rem" id="familyCard">
+          <h3>Attack family</h3>
+          <div id="familyBody"></div>
+        </div>
+
+        <div class="card" style="margin-top:1.2rem">
+          <h3>Why this verdict? <span class="chip" style="margin-left:.3rem">Shapley attribution</span></h3>
+          <p style="margin-bottom:.8rem" id="attrNote"></p>
+          <div id="attrBars"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Input flow</h3>
+          <dl class="kv" id="inputKv"></dl>
+        </div>
+        <div class="card" style="margin-top:1.2rem">
+          <h3>Model output</h3>
+          <dl class="kv" id="modelKv"></dl>
+        </div>
+        <div class="card hidden" style="margin-top:1.2rem" id="mitCard">
+          <h3>Prescriptive counterfactual mitigation</h3>
+          <p style="margin-bottom:.6rem" id="mitNote"></p>
+          <div id="mitRules"></div>
+        </div>
+        <div class="btn-row"><a class="btn btn-primary" href="{{ url_for('predict_page') }}">New analysis</a><a class="btn btn-ghost" href="{{ url_for('chat_page') }}">Ask the chatbot</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.IDS_RID = {{ rid|tojson }}; window.IDS_FAMILY_INFO = {{ meta.family_info|tojson }};</script>
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+{% endblock %}

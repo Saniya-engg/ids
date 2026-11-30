@@ -1,0 +1,9 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+200.52934,50.0,50.0,50.0,0.0,0.0,1.0,3394.5105,ATTACK,ddos,DDoS-UDP_Flood,ciciot2023
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1.2891794,ATTACK,ddos,DDoS-SYN_Flood,ciciot2023
+0.0,42.0,42.0,42.0,0.0,0.0,0.0,0.0,ATTACK,ddos,DDoS-ICMP_Flood,ciciot2023
+0.0,54.0,54.0,54.0,0.0,0.0,0.0,2.5616455,ATTACK,ddos,DDoS-PSHACK_Flood,ciciot2023
+0.008670743,60.0,60.0,60.0,1.0,1.0,0.0,0.008682017,ATTACK,ddos,ddos,cic-iiot-2025
+0.00772183,60.00008,70.0,60.0,1.0,1.0,0.0,0.06476609,ATTACK,ddos,ddos,cic-iiot-2025
+0.084162205,1028.3624,1514.0,60.0,0.0,1.0,0.0,0.08413259,ATTACK,ddos,ddos,cic-iiot-2025
+0.08525856,1041.5087,1514.0,60.0,0.0,1.0,0.0,0.08518613,ATTACK,ddos,ddos,cic-iiot-2025

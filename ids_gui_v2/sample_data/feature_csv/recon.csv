@@ -1,0 +1,13 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+117167.87,139.93088,220.0,67.0,0.0,0.0,1.0,7.5801263,ATTACK,recon,Recon-PortScan,ciciot2023
+11037.121,74.855156,122.6,65.2,0.0,0.0,0.0,47.520008,ATTACK,recon,Recon-OSScan,ciciot2023
+0.0,58.0,58.0,58.0,1.0,0.0,0.0,0.024853913,ATTACK,recon,Recon-OSScan,ciciot2023
+62813.996,98.00404,217.2,50.0,0.0,0.0,1.0,0.21635753,ATTACK,recon,Recon-HostDiscovery,ciciot2023
+1.1208907,60.0,60.0,60.0,1.0,1.0,0.0,24.053572,ATTACK,recon,recon,cic-iiot-2025
+0.12705982,60.014633,260.0,60.0,1.0,1.0,0.0,0.3669919,ATTACK,recon,recon,cic-iiot-2025
+0.86593723,98.5,214.0,60.0,0.0,0.0,0.0,932.3333,ATTACK,recon,recon,cic-iiot-2025
+17.85276,61.094017,77.0,60.0,1.0,1.0,0.0,34.13734,ATTACK,recon,recon,cic-iiot-2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025
+0.0,54.0,54.0,54.0,1.0,0.0,0.0,1000.0,ATTACK,recon,TCP Scan,gotham2025

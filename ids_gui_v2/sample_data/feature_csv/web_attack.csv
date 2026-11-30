@@ -1,0 +1,9 @@
+flow_duration,packet_length_avg,packet_length_max,packet_length_min,tcp_flag_syn,tcp_flag_rst,protocol_udp,rate_metrics,truth,family,attack_label,source
+151177.19,194.76958,761.0,60.0,0.0,0.0,0.0,4.606813,ATTACK,web_attack,BrowserHijacking,ciciot2023
+28538.004,125.23512,224.7,64.8,0.0,0.0,0.0,1.8012333,ATTACK,web_attack,BrowserHijacking,ciciot2023
+677.12415,949.1827,2922.0,66.0,0.0,0.0,0.0,176.46783,ATTACK,web_attack,BrowserHijacking,ciciot2023
+434547.4,124.43082,344.1,58.0,0.0,0.0,0.0,11.5957985,ATTACK,web_attack,XSS,ciciot2023
+2.7226717,247.0555,1901.0,66.0,1.0,0.0,0.0,3.1136482,ATTACK,web_attack,web,cic-iiot-2025
+15.989403,156.56451,2071.0,66.0,1.0,0.0,0.0,120.14754,ATTACK,web_attack,web,cic-iiot-2025
+1.6856945,341.2781,2962.0,66.0,1.0,0.0,0.0,2.6043706,ATTACK,web_attack,web,cic-iiot-2025
+12.664,60.0,60.0,60.0,0.0,0.0,0.0,0.0,ATTACK,web_attack,web,cic-iiot-2025

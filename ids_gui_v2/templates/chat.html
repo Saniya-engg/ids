@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Research Chatbot · {{ meta.title }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <h1>Research chatbot</h1>
+    <p>Answers come only from our research (the manuscript and the latest experiment results). Anything else is declined.</p>
+  </div>
+  <div class="chat-shell">
+    <div>
+      <div class="card">
+        <h3>Try asking</h3>
+        <div class="suggest" id="suggest">
+          <button>Which features did the swarm select?</button>
+          <button>What is ContextualFlowNet?</button>
+          <button>How does it compare with the baseline models?</button>
+          <button>Which datasets were used?</button>
+          <button>How are predictions explained?</button>
+          <button>What accuracy did the model reach?</button>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:1rem">Scope: swarm feature selection, ContextualFlowNet, datasets, XAI, benchmarks and results of this project.</div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">Hi! Ask me anything about our Explainable-AI Driven IDS for IoT Botnets.</div>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" autocomplete="off" maxlength="600" placeholder="Ask about the research…" />
+        <button class="btn btn-primary" type="submit" id="sendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}
